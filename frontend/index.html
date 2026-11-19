@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlavorMatch — Family Food Recommendation System</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥗</text></svg>">
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <nav class="navbar">
+    <div class="brand">
+      <span class="brand-icon">🥗</span>
+      <span>FlavorMatch</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#dbms">DBMS Architecture</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn btn-outline" id="navLoginBtn">Login</button>
+      <button class="btn btn-primary" id="navRegisterBtn">Get Started</button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <main>
+    <section class="hero-section">
+      <div class="hero-content">
+        <h1>Your family's next favourite meal starts here.</h1>
+        <p>
+          Personalized food recommendations for a happier, healthier family!
+          Solves the everyday household question: <em>"Aaj khane mein kya banaye?"</em>
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="heroGetStartedBtn">Get Started</button>
+          <button class="btn btn-secondary" id="heroLoginBtn">Login</button>
+        </div>
+      </div>
+      <div class="hero-image-wrapper">
+        <img 
+          src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80" 
+          alt="Delicious Family Meal" 
+          class="hero-image"
+        >
+      </div>
+    </section>
+
+    <!-- 4 Key Highlights matching reference design -->
+    <section class="highlights-bar">
+      <div class="highlight-card">
+        <div class="h-icon">⭐</div>
+        <h4>Personalized Recommendations</h4>
+      </div>
+      <div class="highlight-card">
+        <div class="h-icon">🥗</div>
+        <h4>Track Meals</h4>
+      </div>
+      <div class="highlight-card">
+        <div class="h-icon">💛</div>
+        <h4>Healthy Choices</h4>
+      </div>
+      <div class="highlight-card">
+        <div class="h-icon">👨‍👩‍👧‍👦</div>
+        <h4>Family Focus</h4>
+      </div>
+    </section>
+
+    <!-- Features Overview -->
+    <section id="features" class="features-section">
+      <h2 class="features-title">What FlavorMatch Offers</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <h3>🍽️ Multi-Member Food Logging</h3>
+          <p>Track multi-item breakfasts, lunches, and dinners backed by ACID transactions in MySQL.</p>
+        </div>
+        <div class="feature-card">
+          <h3>🎯 Intelligent Recommendation Stored Procedure</h3>
+          <p>Considers likes, dislikes, recent 3-day history, and healthy calorie targets using MySQL stored procedures.</p>
+        </div>
+        <div class="feature-card">
+          <h3>📊 Live MySQL Analytics</h3>
+          <p>Real-time SQL GROUP BY, HAVING, and aggregate queries calculating healthy vs. junk diet balance.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Auth Modal (Registration & Login) -->
+  <div class="modal-overlay" id="authModal">
+    <div class="auth-modal">
+      <button class="modal-close" id="modalCloseBtn">&times;</button>
+      
+      <div class="tab-switcher">
+        <button class="active" id="tabLoginBtn">Login</button>
+        <button id="tabRegisterBtn">Register Family</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <form id="loginForm">
+        <div class="login-type-switch">
+          <button type="button" class="btn btn-sm btn-primary login-type-btn" id="loginTypeFamily">Family Login</button>
+          <button type="button" class="btn btn-sm btn-secondary login-type-btn" id="loginTypeMember">Member Login</button>
+        </div>
+
+        <h3 id="loginTitle">Family Login</h3>
+        <p class="subtitle" id="loginSubtitle">Enter your family account credentials</p>
+
+        <div class="form-group">
+          <label for="loginEmail">Email Address</label>
+          <input type="email" id="loginEmail" class="form-control" placeholder="sharma@flavormatch.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" class="form-control" placeholder="••••••••" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block btn-submit-auth">
+          Sign In
+        </button>
+
+        <p class="auth-hint">
+          Sample Family: <strong>sharma@flavormatch.com</strong> (pwd: <strong>password123</strong>)
+        </p>
+      </form>
+
+      <!-- REGISTRATION FORM -->
+      <form id="registerForm" class="display-none">
+        <h3>Family Registration</h3>
+        <p class="subtitle">Create your family account in MySQL</p>
+
+        <div class="form-group">
+          <label for="regFamilyName">Family Name</label>
+          <input type="text" id="regFamilyName" class="form-control" placeholder="e.g. Verma Family" required>
+        </div>
+
+        <div class="form-group">
+          <label for="regEmail">Email Address</label>
+          <input type="email" id="regEmail" class="form-control" placeholder="family@example.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="regContact">Contact Number</label>
+          <input type="tel" id="regContact" class="form-control" placeholder="+91 9876543210" required>
+        </div>
+
+        <div class="form-group">
+          <label for="regAddress">Address</label>
+          <input type="text" id="regAddress" class="form-control" placeholder="e.g. Bandra West, Mumbai" required>
+        </div>
+
+        <div class="form-group">
+          <label for="regPassword">Password</label>
+          <input type="password" id="regPassword" class="form-control" placeholder="••••••••" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block btn-submit-auth">
+          Register Family
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="script.js"></script>
+  <script>
+    // Landing page modal interactions
+    const authModal = document.getElementById('authModal');
+    const modalCloseBtn = document.getElementById('modalCloseBtn');
+    const navLoginBtn = document.getElementById('navLoginBtn');
+    const navRegisterBtn = document.getElementById('navRegisterBtn');
+    const heroGetStartedBtn = document.getElementById('heroGetStartedBtn');
+    const heroLoginBtn = document.getElementById('heroLoginBtn');
+
+    const tabLoginBtn = document.getElementById('tabLoginBtn');
+    const tabRegisterBtn = document.getElementById('tabRegisterBtn');
+    const loginForm = document.getElementById('loginForm');
+    const registerForm = document.getElementById('registerForm');
+
+    const loginTypeFamily = document.getElementById('loginTypeFamily');
+    const loginTypeMember = document.getElementById('loginTypeMember');
+    let currentLoginMode = 'family'; // or 'member'
+
+    function showModal(tab) {
+      authModal.classList.add('active');
+      if (tab === 'register') {
+        tabRegisterBtn.click();
+      } else {
+        tabLoginBtn.click();
+      }
+    }
+
+    modalCloseBtn.addEventListener('click', () => authModal.classList.remove('active'));
+    authModal.addEventListener('click', (e) => {
+      if (e.target === authModal) authModal.classList.remove('active');
+    });
+
+    navLoginBtn.addEventListener('click', () => showModal('login'));
+    heroLoginBtn.addEventListener('click', () => showModal('login'));
+    navRegisterBtn.addEventListener('click', () => showModal('register'));
+    heroGetStartedBtn.addEventListener('click', () => showModal('register'));
+
+    tabLoginBtn.addEventListener('click', () => {
+      tabLoginBtn.classList.add('active');
+      tabRegisterBtn.classList.remove('active');
+      loginForm.classList.remove('display-none');
+      registerForm.classList.add('display-none');
+    });
+
+    tabRegisterBtn.addEventListener('click', () => {
+      tabRegisterBtn.classList.add('active');
+      tabLoginBtn.classList.remove('active');
+      loginForm.classList.add('display-none');
+      registerForm.classList.remove('display-none');
+    });
+
+    loginTypeFamily.addEventListener('click', () => {
+      currentLoginMode = 'family';
+      loginTypeFamily.className = 'btn btn-sm btn-primary login-type-btn';
+      loginTypeMember.className = 'btn btn-sm btn-secondary login-type-btn';
+      document.getElementById('loginTitle').textContent = 'Family Login';
+      document.getElementById('loginSubtitle').textContent = 'Enter your family account credentials';
+    });
+
+    loginTypeMember.addEventListener('click', () => {
+      currentLoginMode = 'member';
+      loginTypeMember.className = 'btn btn-sm btn-primary login-type-btn';
+      loginTypeFamily.className = 'btn btn-sm btn-secondary login-type-btn';
+      document.getElementById('loginTitle').textContent = 'Member Login';
+      document.getElementById('loginSubtitle').textContent = 'Enter your individual member credentials';
+    });
+
+    // Form handlers
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      const endpoint = currentLoginMode === 'family' ? '/api/auth/family/login' : '/api/auth/member/login';
+
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+        if (res.ok) {
+          showToast('Login successful! Redirecting...', 'success');
+          setTimeout(() => { window.location.href = 'dashboard.html'; }, 900);
+        } else {
+          showToast(data.error || 'Login failed', 'error');
+        }
+      } catch (err) {
+        showToast('Connection error. Ensure backend is running.', 'error');
+      }
+    });
+
+    registerForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = {
+        family_name: document.getElementById('regFamilyName').value.trim(),
+        email: document.getElementById('regEmail').value.trim(),
+        contact_no: document.getElementById('regContact').value.trim(),
+        address: document.getElementById('regAddress').value.trim(),
+        password: document.getElementById('regPassword').value
+      };
+
+      try {
+        const res = await fetch('/api/auth/family/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (res.ok) {
+          showToast('Family registered successfully! Redirecting...', 'success');
+          setTimeout(() => { window.location.href = 'dashboard.html'; }, 900);
+        } else {
+          showToast(data.error || 'Registration failed', 'error');
+        }
+      } catch (err) {
+        showToast('Connection error. Ensure backend is running.', 'error');
+      }
+    });
+
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = `toast ${type}`;
+      toast.textContent = msg;
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), 3500);
+    }
+  </script>
+</body>
+</html>

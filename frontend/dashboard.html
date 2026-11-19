@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlavorMatch — Dashboard & Food Planning</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥗</text></svg>">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span>🥗</span>
+        <span>FlavorMatch</span>
+      </div>
+
+      <ul class="sidebar-menu">
+        <li>
+          <a class="active" data-page="dashboard">
+            <span class="icon">🏠</span>
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <li>
+          <a data-page="members">
+            <span class="icon">👥</span>
+            <span>Members</span>
+          </a>
+        </li>
+        <li>
+          <a data-page="catalogue">
+            <span class="icon">🍲</span>
+            <span>Food Catalogue</span>
+          </a>
+        </li>
+        <li>
+          <a data-page="recommendations">
+            <span class="icon">⭐</span>
+            <span>Recommendations</span>
+          </a>
+        </li>
+        <li>
+          <a data-page="family-rec">
+            <span class="icon">👨‍👩‍👧‍👦</span>
+            <span>Family Recs</span>
+          </a>
+        </li>
+        <li>
+          <a data-page="meal-logging">
+            <span class="icon">📅</span>
+            <span>Meal Logging</span>
+          </a>
+        </li>
+        <li>
+          <a data-page="history">
+            <span class="icon">🕒</span>
+            <span>Meal History</span>
+          </a>
+        </li>
+        <li>
+          <a data-page="analytics">
+            <span class="icon">📊</span>
+            <span>Analytics</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <a id="logoutBtn" class="sidebar-logout-link">
+          <span class="icon">🚪</span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <!-- Topbar Header -->
+      <header class="topbar">
+        <div class="member-selector-wrap">
+          <label for="activeMemberSelect">Active Member:</label>
+          <select id="activeMemberSelect" class="form-control member-select-control" aria-label="Select active family member">
+            <!-- Dynamically populated -->
+          </select>
+        </div>
+
+        <div class="user-badge">
+          <div class="user-avatar" id="userAvatar">S</div>
+          <div class="user-info">
+            <div class="name" id="userDisplayName">Sharma Family</div>
+            <div class="role" id="userDisplayRole">Family Account</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- PAGE: 1. DASHBOARD -->
+      <section id="page-dashboard" class="page-container">
+        <div class="page-header">
+          <h2 id="dashWelcomeText">Welcome back, Sharma Family! 👋</h2>
+          <p>Good food, Happy family.</p>
+        </div>
+
+        <!-- 4 Stats Cards matching Screenshot -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon icon-forest">🍽️</div>
+            <div>
+              <div class="stat-number" id="dashTotalMeals">0</div>
+              <div class="stat-label">Total Meals</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon icon-coral">❤️</div>
+            <div>
+              <div class="stat-number" id="dashHealthyMeals">0</div>
+              <div class="stat-label">Healthy Meals</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon icon-gold">⭐</div>
+            <div>
+              <div class="stat-number" id="dashFavFoods">0</div>
+              <div class="stat-label">Favourite Foods</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon icon-sage">👥</div>
+            <div>
+              <div class="stat-number" id="dashFamilyMembers">0</div>
+              <div class="stat-label">Family Members</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- "What would you like to do today?" Quick Actions Banner -->
+        <div class="quick-action-banner">
+          <div class="action-banner-text">
+            <h3>What would you like to do today?</h3>
+            <p>Quickly plan your family meals or log your dish.</p>
+          </div>
+          <div class="quick-actions-btns">
+            <div class="action-box highlighted" onclick="navigateTo('recommendations')">
+              <span class="action-icon">⭐</span>
+              <span class="action-title">Get Food Recs<br>(For You)</span>
+            </div>
+            <div class="action-box" onclick="navigateTo('family-rec')">
+              <span class="action-icon">👨‍👩‍👧‍👦</span>
+              <span class="action-title">Family<br>Recs</span>
+            </div>
+            <div class="action-box" onclick="navigateTo('meal-logging')">
+              <span class="action-icon">📅</span>
+              <span class="action-title">Log Your<br>Meal</span>
+            </div>
+            <div class="action-box" onclick="navigateTo('history')">
+              <span class="action-icon">🕒</span>
+              <span class="action-title">View Meal<br>History</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Today's Suggested Recipe Card banner -->
+        <div class="featured-recipe-card">
+          <div>
+            <span class="food-badge badge-healthy featured-badge">Featured Healthy Pick</span>
+            <h3>Moong Dal Chilla &amp; Vegetable Khichdi</h3>
+            <p>Rich in high protein, easily digestible, and loved by children and adults alike.</p>
+          </div>
+          <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=350&q=80" alt="Healthy Food" class="featured-recipe-img">
+        </div>
+      </section>
+
+      <!-- PAGE: 2. MEMBERS MANAGEMENT -->
+      <section id="page-members" class="page-container display-none">
+        <div class="page-header page-header-flex">
+          <div>
+            <h2>Family Members</h2>
+            <p>Manage members belonging to your family account</p>
+          </div>
+          <button class="btn btn-primary" id="openAddMemberBtn">+ Add Member</button>
+        </div>
+
+        <div class="data-table-card">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Member ID</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Email</th>
+                <th>Preferences</th>
+                <th>Meals Logged</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="membersTableBody">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PAGE: 3. FOOD CATALOGUE -->
+      <section id="page-catalogue" class="page-container display-none">
+        <div class="page-header">
+          <h2>Food Catalogue</h2>
+          <p>Discover delicious and healthy options. Mark items as Like or Dislike to train recommendations!</p>
+        </div>
+
+        <div class="filter-bar">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="foodSearchInput" placeholder="Search for foods...">
+          </div>
+          <div class="filter-tags" id="catalogueFilterTags">
+            <button class="tag-btn active" data-filter="All">All</button>
+            <button class="tag-btn" data-filter="Indian">Indian</button>
+            <button class="tag-btn" data-filter="Continental">Continental</button>
+            <button class="tag-btn" data-filter="Healthy">Healthy</button>
+            <button class="tag-btn" data-filter="Junk">Junk Food</button>
+          </div>
+        </div>
+
+        <div class="foods-grid" id="foodsGrid">
+          <!-- Populated from MySQL foods table -->
+        </div>
+      </section>
+
+      <!-- PAGE: 4. PERSONALIZED RECOMMENDATIONS (What should I eat today?) -->
+      <section id="page-recommendations" class="page-container display-none">
+        <div class="page-header page-header-flex-end">
+          <div>
+            <h2>Your Recommendations</h2>
+            <p>Discover what to eat today! Generated using MySQL Stored Procedure <code>GetRecommendations</code>.</p>
+          </div>
+          <label class="filter-toggle-label">
+            <input type="checkbox" id="recHealthyOnlyCheckbox">
+            <span>Healthy Only</span>
+          </label>
+        </div>
+
+        <div class="foods-grid" id="recommendationsGrid">
+          <!-- Populated via GetRecommendations -->
+        </div>
+      </section>
+
+      <!-- PAGE: 5. FAMILY RECOMMENDATIONS -->
+      <section id="page-family-rec" class="page-container display-none">
+        <div class="page-header page-header-flex-end">
+          <div>
+            <h2>Family Recommendations</h2>
+            <p>Great meals for your whole family. Excludes any dish disliked by any member!</p>
+          </div>
+          <label class="filter-toggle-label">
+            <input type="checkbox" id="familyRecHealthyOnlyCheckbox">
+            <span>Healthy Only</span>
+          </label>
+        </div>
+
+        <div class="foods-grid" id="familyRecsGrid">
+          <!-- Populated via GetFamilyRecommendations -->
+        </div>
+      </section>
+
+      <!-- PAGE: 6. MEAL LOGGING (What did you eat today?) -->
+      <section id="page-meal-logging" class="page-container display-none">
+        <div class="page-header">
+          <h2>What did you eat today?</h2>
+          <p>Log your meal and keep track of your family diet. Supports multi-item sessions using ACID Transactions.</p>
+        </div>
+
+        <form id="mealLogForm">
+          <!-- Meal Type Selection -->
+          <label class="field-label-bold">Meal Type</label>
+          <div class="meal-type-selector">
+            <button type="button" class="meal-type-btn active" data-type="Breakfast">☀️ Breakfast</button>
+            <button type="button" class="meal-type-btn" data-type="Lunch">🍲 Lunch</button>
+            <button type="button" class="meal-type-btn" data-type="Dinner">🌙 Dinner</button>
+            <button type="button" class="meal-type-btn" data-type="Snacks">🍿 Snacks</button>
+          </div>
+
+          <!-- Date Selector -->
+          <div class="form-group form-group-compact">
+            <label>Meal Date</label>
+            <input type="date" id="mealLogDate" class="form-control" required>
+          </div>
+
+          <!-- Select Foods (Multi-selection) -->
+          <label class="field-label-bold">Select Foods (Click multiple)</label>
+          <div class="food-item-picker" id="mealFoodPicker">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Quantity input -->
+          <div class="form-group form-group-compact">
+            <label for="mealLogQuantity">Portion / Quantity</label>
+            <select id="mealLogQuantity" class="form-control">
+              <option value="1 Bowl">1 Bowl</option>
+              <option value="1 Plate">1 Plate</option>
+              <option value="2 Pieces">2 Pieces</option>
+              <option value="1 Glass">1 Glass</option>
+              <option value="Custom Portion">Custom Portion</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block btn-submit-meal">
+            💾 Save Meal (Execute Transaction)
+          </button>
+        </form>
+      </section>
+
+      <!-- PAGE: 7. MEAL HISTORY -->
+      <section id="page-history" class="page-container display-none">
+        <div class="page-header">
+          <h2>Meal History</h2>
+          <p>Your past meals at a glance. Retrieved through SQL multi-table JOINs.</p>
+        </div>
+
+        <div class="data-table-card">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Member</th>
+                <th>Meal Type</th>
+                <th>Foods Logged</th>
+                <th>Quantity</th>
+                <th>Approx Calories</th>
+              </tr>
+            </thead>
+            <tbody id="mealHistoryTableBody">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PAGE: 8. ANALYTICS DASHBOARD -->
+      <section id="page-analytics" class="page-container display-none">
+        <div class="page-header">
+          <h2>Analytics Dashboard</h2>
+          <p>Insights into your family's eating habits, computed live via MySQL aggregate queries (GROUP BY &amp; HAVING).</p>
+        </div>
+
+        <!-- 3 Highlights matching Screenshot -->
+        <div class="stats-grid stats-grid-3">
+          <div class="stat-card">
+            <div class="stat-icon icon-forest">🍽️</div>
+            <div>
+              <div class="stat-number" id="analyticsTotalMeals">0</div>
+              <div class="stat-label">Total Meals</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon icon-emerald">🥗</div>
+            <div>
+              <div class="stat-number" id="analyticsHealthyMeals">0</div>
+              <div class="stat-label">Healthy Food Items</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon icon-crimson">🍔</div>
+            <div>
+              <div class="stat-number" id="analyticsJunkMeals">0</div>
+              <div class="stat-label">Junk Food Items</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="analytics-grid">
+          <!-- Food Category Distribution -->
+          <div class="analytics-card">
+            <h4>Food Category Distribution</h4>
+            <div id="categoryDistBars">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+          <!-- Most Eaten Foods -->
+          <div class="analytics-card">
+            <h4>Most Eaten Foods (HAVING count &gt; 0)</h4>
+            <div id="mostEatenBars">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Member-wise Meal Statistics Table -->
+        <div class="data-table-card">
+          <div class="table-header-title">
+            Member-Wise Consumption Breakdown
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Member Name</th>
+                <th>Total Meals Logged</th>
+                <th>Total Food Items</th>
+                <th>Healthy Items</th>
+              </tr>
+            </thead>
+            <tbody id="memberStatsTableBody">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ADD MEMBER MODAL -->
+  <div class="modal-overlay" id="addMemberModal">
+    <div class="auth-modal">
+      <button class="modal-close" onclick="closeAddMemberModal()">&times;</button>
+      <h3>Add Family Member</h3>
+      <p class="subtitle">Enroll an individual member under your family</p>
+
+      <form id="addMemberForm">
+        <div class="form-group">
+          <label for="addMemberName">Member Name</label>
+          <input type="text" id="addMemberName" class="form-control" placeholder="e.g. Priya Sharma" required>
+        </div>
+        <div class="form-group">
+          <label for="addMemberAge">Age</label>
+          <input type="number" id="addMemberAge" class="form-control" placeholder="e.g. 35" min="1" max="120" required>
+        </div>
+        <div class="form-group">
+          <label for="addMemberGender">Gender</label>
+          <select id="addMemberGender" class="form-control" aria-label="Member gender" required>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="addMemberEmail">Email Address (Unique)</label>
+          <input type="email" id="addMemberEmail" class="form-control" placeholder="priya@example.com" required>
+        </div>
+        <div class="form-group">
+          <label for="addMemberPassword">Password (for individual login)</label>
+          <input type="password" id="addMemberPassword" class="form-control" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block btn-form-action">
+          Add Member to MySQL
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
