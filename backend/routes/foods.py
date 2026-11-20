@@ -39,7 +39,7 @@ def get_foods():
         where_sql = " AND ".join(where_clauses)
 
         if member_id:
-            # LEFT JOIN to return user's preference for each food item
+            # LEFT JOIN to return user's preference for each food item (GROUP BY to prevent duplicate rows if multiple preferences exist)
             query = f"""
                 SELECT 
                     f.food_id,
@@ -48,17 +48,18 @@ def get_foods():
                     f.calories,
                     f.health_category,
                     f.description,
-                    COALESCE(mp.preference_type, 'None') AS user_preference
+                    COALESCE(MAX(mp.preference_type), 'None') AS user_preference
                 FROM foods f
                 LEFT JOIN member_preferences mp 
                     ON f.food_id = mp.food_id AND mp.member_id = %s
                 WHERE {where_sql}
+                GROUP BY f.food_id, f.food_name, f.cuisine_type, f.calories, f.health_category, f.description
                 ORDER BY f.food_name ASC
             """
             cursor.execute(query, [member_id] + params)
         else:
             query = f"""
-                SELECT 
+                SELECT DISTINCT
                     f.food_id,
                     f.food_name,
                     f.cuisine_type,

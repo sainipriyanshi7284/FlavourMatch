@@ -1,6 +1,5 @@
 from flask import Blueprint, request, jsonify, session
 from db import get_db_connection
-from utils.security import hash_password
 from mysql.connector import Error
 
 members_bp = Blueprint('members', __name__)
@@ -58,7 +57,7 @@ def get_family_members():
 def add_family_member():
     """
     Add a new member under the logged-in family.
-    Uses parameterized SQL and hashes password with bcrypt.
+    Uses parameterized SQL and stores member details.
     """
     family_id = session.get('family_id')
     if not family_id:
@@ -90,13 +89,16 @@ def add_family_member():
         if cursor.fetchone():
             return jsonify({"error": "A member with this email already exists"}), 409
 
-        pwd_hash = hash_password(password)
+        # Check whether the column is named 'password' or 'password_hash'
+        cursor.execute("SHOW COLUMNS FROM members LIKE 'password'")
+        has_pwd_col = cursor.fetchone() is not None
+        pwd_column = 'password' if has_pwd_col else 'password_hash'
 
-        insert_query = """
-            INSERT INTO members (family_id, member_name, age, gender, email, password_hash)
+        insert_query = f"""
+            INSERT INTO members (family_id, member_name, age, gender, email, {pwd_column})
             VALUES (%s, %s, %s, %s, %s, %s)
         """
-        cursor.execute(insert_query, (family_id, member_name, age, gender, email, pwd_hash))
+        cursor.execute(insert_query, (family_id, member_name, age, gender, email, password))
         conn.commit()
 
         new_member_id = cursor.lastrowid

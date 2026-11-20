@@ -1,6 +1,6 @@
 from flask import Blueprint, request, jsonify, session
 from db import get_db_connection
-from utils.security import hash_password, check_password
+from utils.security import check_password
 from mysql.connector import Error
 
 auth_bp = Blueprint('auth', __name__)
@@ -9,7 +9,7 @@ auth_bp = Blueprint('auth', __name__)
 def register_family():
     """
     Register a family account.
-    Validates duplicate email and inserts family record with bcrypt hashed password.
+    Validates duplicate email and inserts family record.
     """
     data = request.get_json() or {}
     family_name = data.get('family_name', '').strip()
@@ -32,14 +32,16 @@ def register_family():
         if cursor.fetchone():
             return jsonify({"error": "A family with this email address already exists"}), 409
 
-        # Hash password securely with bcrypt
-        pwd_hash = hash_password(password)
+        # Check whether the column is named 'password' or 'password_hash'
+        cursor.execute("SHOW COLUMNS FROM families LIKE 'password'")
+        has_pwd_col = cursor.fetchone() is not None
+        pwd_column = 'password' if has_pwd_col else 'password_hash'
 
-        insert_query = """
-            INSERT INTO families (family_name, email, contact_no, address, password_hash)
+        insert_query = f"""
+            INSERT INTO families (family_name, email, contact_no, address, {pwd_column})
             VALUES (%s, %s, %s, %s, %s)
         """
-        cursor.execute(insert_query, (family_name, email, contact_no, address, pwd_hash))
+        cursor.execute(insert_query, (family_name, email, contact_no, address, password))
         conn.commit()
 
         new_family_id = cursor.lastrowid
@@ -74,7 +76,7 @@ def register_family():
 def login_family():
     """
     Family login endpoint.
-    Retrieves family by email and validates bcrypt password.
+    Retrieves family by email and validates password.
     """
     data = request.get_json() or {}
     email = data.get('email', '').strip().lower()
@@ -88,12 +90,15 @@ def login_family():
         conn = get_db_connection()
         cursor = conn.cursor(dictionary=True)
 
-        query = "SELECT family_id, family_name, email, contact_no, address, password_hash FROM families WHERE email = %s"
+        # Select family: query handles both 'password' and 'password_hash' column schemas
+        query = "SELECT * FROM families WHERE email = %s"
         cursor.execute(query, (email,))
         family = cursor.fetchone()
         cursor.close()
 
-        if not family or not check_password(password, family['password_hash']):
+        stored_pwd = family.get('password') if family and 'password' in family else (family.get('password_hash') if family else None)
+
+        if not family or not check_password(password, stored_pwd):
             return jsonify({"error": "Invalid email or password"}), 401
 
         session['user_type'] = 'family'
@@ -139,10 +144,9 @@ def login_member():
         conn = get_db_connection()
         cursor = conn.cursor(dictionary=True)
 
-        # INNER JOIN members and families
+        # INNER JOIN members and families (supports both password and password_hash columns)
         query = """
-            SELECT m.member_id, m.family_id, m.member_name, m.age, m.gender, m.email, m.password_hash,
-                   f.family_name
+            SELECT m.*, f.family_name
             FROM members m
             INNER JOIN families f ON m.family_id = f.family_id
             WHERE m.email = %s
@@ -151,7 +155,9 @@ def login_member():
         member = cursor.fetchone()
         cursor.close()
 
-        if not member or not check_password(password, member['password_hash']):
+        stored_pwd = member.get('password') if member and 'password' in member else (member.get('password_hash') if member else None)
+
+        if not member or not check_password(password, stored_pwd):
             return jsonify({"error": "Invalid member credentials"}), 401
 
         session['user_type'] = 'member'

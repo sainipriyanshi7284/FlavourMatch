@@ -73,6 +73,7 @@ def get_individual_recommendations():
                         %s = 0 
                         OR (%s = 1 AND f.health_category = 'Healthy')
                     )
+                GROUP BY f.food_id, f.food_name, f.cuisine_type, f.calories, f.health_category, f.description, mp.preference_type
                 ORDER BY 
                     recommendation_score DESC,
                     f.calories ASC,
